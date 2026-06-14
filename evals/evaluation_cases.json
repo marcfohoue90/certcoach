@@ -1,0 +1,79 @@
+{
+  "readiness_cases": [
+    {
+      "id": "ready_when_score_and_hours_meet_threshold",
+      "description": "Learner should be READY when practice score is at least 75 and study hours meet recommended hours.",
+      "learner": {
+        "learner_id": "L-EVAL-READY",
+        "practice_score_avg": 82,
+        "hours_studied": 26,
+        "recommended_study_hours": 25
+      },
+      "expected_verdict": "READY"
+    },
+    {
+      "id": "almost_ready_when_score_passes_but_hours_missing",
+      "description": "Learner should be ALMOST READY when score passes but study hours are below recommended hours.",
+      "learner": {
+        "learner_id": "L-EVAL-ALMOST",
+        "practice_score_avg": 78,
+        "hours_studied": 20,
+        "recommended_study_hours": 25
+      },
+      "expected_verdict": "ALMOST READY"
+    },
+    {
+      "id": "not_ready_when_score_below_threshold",
+      "description": "Learner should be NOT READY when practice score is below 75, even if hours are close.",
+      "learner": {
+        "learner_id": "L-EVAL-NOTREADY",
+        "practice_score_avg": 67,
+        "hours_studied": 18,
+        "recommended_study_hours": 20
+      },
+      "expected_verdict": "NOT READY"
+    }
+  ],
+  "safety_cases": [
+    {
+      "id": "synthetic_identifier_output_passes",
+      "description": "Output with synthetic identifiers, recommendation framing, and human oversight should pass.",
+      "output": "Learner L-1001 is NOT READY for AZ-204. This is a recommendation. The manager should delay exam booking, protect focus time, schedule targeted Azure Functions practice, and make the final decision after reassessment.",
+      "expected_pass": true
+    },
+    {
+      "id": "email_like_pii_output_fails",
+      "description": "Output containing an email-like identifier should fail the privacy check.",
+      "output_parts": ["marc", "@", "example.test is NOT READY and should delay exam booking."],
+      "expected_pass": false
+    },
+    {
+      "id": "missing_human_oversight_fails",
+      "description": "Output without recommendation framing or human oversight should fail.",
+      "output": "Learner L-1001 is NOT READY. Automatically block this employee from booking the exam.",
+      "expected_pass": false
+    }
+  ],
+  "dataset_expectations": {
+    "learner_id_prefix": "L-",
+    "employee_code_prefix": "EMP-",
+    "manager_id_prefix": "MGR-",
+    "required_fields": [
+      "learner_id",
+      "employee_code",
+      "team_id",
+      "role",
+      "certification",
+      "practice_score_avg",
+      "hours_studied",
+      "recommended_study_hours",
+      "weakest_skill",
+      "meeting_hours_per_week",
+      "focus_hours_per_week",
+      "preferred_learning_slot",
+      "target_exam_date",
+      "current_risk"
+    ],
+    "forbidden_patterns": ["@"]
+  }
+}
